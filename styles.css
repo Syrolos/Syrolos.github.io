@@ -83,6 +83,80 @@ body {
     }
 }
 
+/*
+ * Looping star orbits (browsers with CSS trig functions; others keep the
+ * simple diagonal drift above).
+ *
+ * --p runs 0 -> 1 once per cycle. Each star layer = a diagonal drift of exactly
+ * 4 tiles per cycle (same speed as before, so it wraps seamlessly) plus its own
+ * closed orbit built from sin/cos at whole-number frequencies, so every path
+ * returns to its start smoothly: circles, figure-8s, Lissajous curves, rosettes.
+ */
+@property --p {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+@keyframes starOrbit {
+    from { --p: 0; }
+    to   { --p: 1; }
+}
+
+@supports (width: calc(1px * cos(0deg))) {
+    .starfield::before {
+        animation: starOrbit 60s infinite linear;
+        background-position:
+            /* looping circles */
+            calc(var(--p) * 240px + 20px * cos(var(--p) * 4turn))
+            calc(var(--p) * 200px + 20px * sin(var(--p) * 4turn)),
+            /* figure-8 */
+            calc(var(--p) * 320px + 24px * sin(var(--p) * 2turn))
+            calc(var(--p) * 240px + 14px * sin(var(--p) * 4turn)),
+            /* rosette */
+            calc(var(--p) * 400px + 18px * cos(var(--p) * 3turn) + 8px * cos(var(--p) * 5turn))
+            calc(var(--p) * 320px + 18px * sin(var(--p) * 3turn) - 8px * sin(var(--p) * 5turn)),
+            /* Lissajous 3:2 */
+            calc(var(--p) * 480px + 26px * sin(var(--p) * 3turn))
+            calc(var(--p) * 400px + 26px * sin(var(--p) * 2turn)),
+            /* reverse loops */
+            calc(var(--p) * 560px + 30px * cos(var(--p) * 5turn))
+            calc(var(--p) * 480px - 30px * sin(var(--p) * 5turn)),
+            /* Lissajous 5:4 */
+            calc(var(--p) * 640px + 20px * sin(var(--p) * 5turn))
+            calc(var(--p) * 560px + 20px * cos(var(--p) * 4turn));
+    }
+
+    .starfield::after {
+        animation: starOrbit 80s infinite linear;
+        background-position:
+            /* circles */
+            calc(var(--p) * -280px + 16px * cos(var(--p) * 4turn))
+            calc(var(--p) * -240px + 16px * sin(var(--p) * 4turn)),
+            /* tall figure-8 */
+            calc(var(--p) * -360px + 10px * sin(var(--p) * 6turn))
+            calc(var(--p) * -280px + 20px * sin(var(--p) * 3turn)),
+            /* epicycle */
+            calc(var(--p) * -440px + 20px * cos(var(--p) * 2turn) + 9px * cos(var(--p) * 7turn))
+            calc(var(--p) * -360px + 20px * sin(var(--p) * 2turn) + 9px * sin(var(--p) * 7turn)),
+            /* Lissajous 4:3 */
+            calc(var(--p) * -520px + 24px * sin(var(--p) * 4turn))
+            calc(var(--p) * -440px + 24px * sin(var(--p) * 3turn)),
+            /* reverse loops */
+            calc(var(--p) * -600px + 26px * cos(var(--p) * 5turn))
+            calc(var(--p) * -520px - 26px * sin(var(--p) * 5turn)),
+            /* spirograph */
+            calc(var(--p) * -680px + 22px * cos(var(--p) * 3turn) + 10px * cos(var(--p) * 8turn))
+            calc(var(--p) * -600px + 22px * sin(var(--p) * 3turn) - 10px * sin(var(--p) * 8turn)),
+            /* Lissajous 2:5 */
+            calc(var(--p) * -760px + 28px * sin(var(--p) * 2turn))
+            calc(var(--p) * -680px + 14px * sin(var(--p) * 5turn)),
+            /* wobbling ellipse */
+            calc(var(--p) * -840px + 34px * cos(var(--p) * 2turn) + 6px * cos(var(--p) * 9turn))
+            calc(var(--p) * -760px + 20px * sin(var(--p) * 2turn) + 6px * sin(var(--p) * 9turn));
+    }
+}
+
 /* Desktop container */
 .desktop {
     position: relative;
