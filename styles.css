@@ -212,6 +212,30 @@ body {
     z-index: 1;
 }
 
+#oblivion-banner {
+    position: absolute;
+    left: 5vw;
+    width: 40vw;
+    top: 46%;
+    transform: translateY(-50%);
+    z-index: 5;
+    text-align: center;
+    line-height: 0;
+    text-decoration: none;
+    background: transparent;
+}
+
+#oblivion-banner img {
+    width: 48px;
+    height: 48px;
+}
+
+#oblivion-banner:hover,
+#oblivion-banner:visited {
+    background: transparent;
+    text-decoration: none;
+}
+
 /* Title bar */
 .title-bar {
     background: linear-gradient(90deg, #0a246a 0%, #a6caf0 4%, #a6caf0 96%, #0a246a 100%);
@@ -451,6 +475,10 @@ font[color] {
         width: 45vw;
         min-width: 300px;
     }
+
+    #oblivion-banner {
+        width: 45vw;
+    }
 }
 
 @media (max-width: 768px) {
@@ -475,5 +503,15 @@ font[color] {
     
     .image-grid {
         grid-template-columns: 1fr;
+    }
+
+    #oblivion-banner {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: auto;
+        transform: none;
+        display: block;
+        margin: 0 auto 20px;
     }
 }
